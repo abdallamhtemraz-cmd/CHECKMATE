@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090a0c"><meta name="description" content="CHECKMATE — play chess online, challenge the computer, and sharpen your game.">
+  <title>CHECKMATE — Your next move</title>
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script defer src="assets/js/app.js"></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="CHECKMATE home"><span class="brand-mark">♞</span><span>CHECK<span class="gold">MATE</span><small>THE ART OF THE GAME</small></span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a class="active" href="index.html" data-i18n="navHome">Home</a><a href="play.html" data-i18n="navPlay">Play</a><a href="leaderboard.html" data-i18n="navRanks">Leaderboard</a>
+    </nav>
+    <div class="header-actions"><button class="icon-button" id="languageToggle" aria-label="Change language">عربي</button><a class="text-link login-link" href="login.html" data-i18n="signIn">Sign in</a><a class="button button-small button-gold" href="login.html" data-i18n="getStarted">Get started <span>↗</span></a><button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button></div>
+  </header>
+
+  <main>
+    <section class="hero section-wrap">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="eyebrow">THE NEXT MOVE IS YOURS</span></div>
+        <h1 data-i18n="heroTitle">A sharper mind.<br><em>A better move.</em></h1>
+        <p class="hero-description" data-i18n="heroText">Enter a world where every move matters. Play friends, challenge the computer, and make your mark on the board.</p>
+        <div class="hero-actions"><a class="button button-gold button-large" href="play.html"><span data-i18n="playNow">Play chess now</span><span class="button-arrow">↗</span></a><a class="button button-quiet button-large" href="#modes"><span class="play-icon">▶</span><span data-i18n="exploreModes">Explore modes</span></a></div>
+        <div class="hero-proof"><div class="avatar-stack"><span>♟</span><span>♞</span><span>♜</span><b>+</b></div><div><strong data-i18n="builtForPlayers">Built for every player</strong><small data-i18n="fromFirstMove">From your first move to your finest game.</small></div></div>
+      </div>
+      <div class="hero-art">
+        <div class="art-glow"></div><div class="art-label"><span class="live-dot"></span><span data-i18n="theRoyalGame">THE ROYAL GAME</span></div>
+        <div class="chess-stage"><div class="stage-ring"></div><div class="stage-board" aria-label="Decorative chessboard">
+          <div class="board-grid">
+            <span>♜</span><span>♞</span><span>♝</span><span>♛</span><span>♚</span><span>♝</span><span>♞</span><span>♜</span>
+            <span>♟</span><span>♟</span><span>♟</span><span>♟</span><span>♟</span><span>♟</span><span>♟</span><span>♟</span>
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            <span>♙</span><span>♙</span><span>♙</span><span>♙</span><span>♙</span><span>♙</span><span>♙</span><span>♙</span>
+            <span>♖</span><span>♘</span><span>♗</span><span>♕</span><span>♔</span><span>♗</span><span>♘</span><span>♖</span>
+          </div>
+        </div><div class="floating-piece piece-one">♛</div><div class="floating-piece piece-two">♘</div><div class="floating-note"><span>♔</span><div><b data-i18n="thinkAhead">THINK AHEAD</b><small data-i18n="everyMoveCounts">Every move counts.</small></div></div></div>
+        <div class="art-caption"><span>01 / 64</span><span data-i18n="infinitePossibilities">INFINITE POSSIBILITIES</span></div>
+      </div>
+    </section>
+
+    <section class="quick-stats section-wrap">
+      <div><strong>♟</strong><span data-i18n="classicRules">Classic chess rules</span></div><div><strong>◷</strong><span data-i18n="customTimers">Custom game timers</span></div><div><strong>◎</strong><span data-i18n="allDevices">Desktop & mobile</span></div><div><strong>✦</strong><span data-i18n="playYourWay">Play your way</span></div>
+    </section>
+
+    <section class="modes-section section-wrap" id="modes">
+      <div class="section-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="chooseYourBattle">CHOOSE YOUR BATTLE</span></div><h2 data-i18n="gameYourWay">The game, <em>your way.</em></h2></div><a class="subtle-link" href="play.html" data-i18n="allGameModes">All game modes ↗</a></div>
+      <div class="mode-grid">
+        <a class="mode-card mode-featured" href="play.html?mode=online"><div class="mode-top"><span class="mode-icon">♟</span><span class="mode-number">01</span></div><div class="mode-art online-art"><span>♔</span><span>♚</span><i></i></div><div class="mode-content"><span class="mode-kicker" data-i18n="playTheWorld">PLAY THE WORLD</span><h3 data-i18n="onlinePlay">Online multiplayer</h3><p data-i18n="onlineDesc">Find an opponent, invite a friend, or create a private room.</p><span class="mode-cta" data-i18n="findOpponent">Find an opponent <b>↗</b></span></div></a>
+        <a class="mode-card" href="play.html?mode=computer"><div class="mode-top"><span class="mode-icon">◈</span><span class="mode-number">02</span></div><div class="mode-art computer-art"><span>♞</span><i></i></div><div class="mode-content"><span class="mode-kicker" data-i18n="testYourSkill">TEST YOUR SKILL</span><h3 data-i18n="vsComputer">Vs. computer</h3><p data-i18n="computerDesc">Practice at your pace against an adjustable AI opponent.</p><span class="mode-cta" data-i18n="challengeAI">Challenge AI <b>↗</b></span></div></a>
+        <a class="mode-card" href="play.html?mode=local"><div class="mode-top"><span class="mode-icon">⌂</span><span class="mode-number">03</span></div><div class="mode-art local-art"><span>♙</span><span>♟</span><i></i></div><div class="mode-content"><span class="mode-kicker" data-i18n="sideBySide">SIDE BY SIDE</span><h3 data-i18n="localPlay">Local play</h3><p data-i18n="localDesc">One board, two players. Enjoy a classic face-to-face match.</p><span class="mode-cta" data-i18n="startLocalGame">Start local game <b>↗</b></span></div></a>
+      </div>
+    </section>
+
+    <section class="closing-cta section-wrap"><div><span class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="yourBoardAwaits">YOUR BOARD AWAITS</span></span><h2 data-i18n="makeYourMove">Ready to make<br><em>your move?</em></h2></div><a class="button button-gold button-large" href="play.html"><span data-i18n="enterTheGame">Enter the game</span><span class="button-arrow">↗</span></a><div class="cta-ornament">♛</div></section>
+  </main>
+  <footer class="site-footer"><a class="brand footer-brand" href="index.html"><span class="brand-mark">♞</span><span>CHECK<span class="gold">MATE</span><small>THE ART OF THE GAME</small></span></a><p>© <span id="year"></span> CHECKMATE. <span data-i18n="allRights">All rights reserved.</span></p><div><a href="login.html" data-i18n="account">Account</a><a href="play.html" data-i18n="play">Play</a></div></footer>
+</body></html>
