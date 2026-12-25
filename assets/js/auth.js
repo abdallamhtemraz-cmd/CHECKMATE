@@ -56,8 +56,8 @@ async function submit(event){
    message(mode==="signup"?"Account created successfully. Welcome to CHECKMATE!":"Signed in successfully. Welcome back!");
    window.setTimeout(()=>{window.location.replace("index.html")},650);
   }else{
-   message("Account created. Check your inbox and confirm your email, then return here to sign in.");
    if(mode==="signup")setMode("signin");
+   message("Account created. Check your inbox and confirm your email, then return here to sign in.");
   }
  }catch(error){message(friendlyError(error),true)}
  finally{setBusy(false);$("authSubmit").textContent=mode==="signup"?"Create account":"Sign in"}
