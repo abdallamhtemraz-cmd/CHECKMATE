@@ -77,7 +77,7 @@ document.addEventListener("DOMContentLoaded",async()=>{
  if(params.get("error_description"))message(params.get("error_description").replace(/\+/g," "),true);
  try{
   const {data,error}=await client.auth.getSession();if(error)throw error;
-  if(data.session){message("You are already signed in. Opening CHECKMATE…");window.setTimeout(()=>location.replace("index.html"),500)}
+  if(data.session){message("You are already signed in. Opening CHECKMATE…");window.setTimeout(()=>location.replace(safeNext()),500)}
  }catch(error){message(friendlyError(error),true)}
 });
 })();
