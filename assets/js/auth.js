@@ -3,7 +3,8 @@
 const config=window.CHECKMATE_SUPABASE_CONFIG||{};
 const $=id=>document.getElementById(id);
 let client=null,mode="signup",busy=false;
-const callbackUrl=()=>new URL("login.html",window.location.href).href;
+const safeNext=()=>{const value=new URLSearchParams(location.search).get("next")||"index.html";return /^(online\.html|index\.html|play\.html|leaderboard\.html)$/.test(value)?value:"index.html"};
+const callbackUrl=()=>new URL("login.html?next="+encodeURIComponent(safeNext()),window.location.href).href;
 function message(text,error=false){const el=$("authMessage");if(el){el.textContent=text;el.className="auth-message "+(error?"is-error":"is-success")}}
 function setBusy(value){busy=value;const submit=$("authSubmit");if(submit)submit.disabled=value;document.querySelectorAll("[data-oauth]").forEach(b=>b.disabled=value)}
 function setMode(next){mode=next;const signup=mode==="signup";$("authFormTitle").textContent=signup?"Create your player account":"Welcome back";$("usernameField").hidden=!signup;$("avatarField").hidden=!signup;$("authSubmit").textContent=signup?"Create account":"Sign in";$("authModeSwitch").textContent=signup?"Already have an account? Sign in":"New to CHECKMATE? Create an account";$("password").autocomplete=signup?"new-password":"current-password";$("password").minLength=signup?8:1;message("")}
@@ -54,7 +55,7 @@ async function submit(event){
     if(update.error)throw update.error;
    }
    message(mode==="signup"?"Account created successfully. Welcome to CHECKMATE!":"Signed in successfully. Welcome back!");
-   window.setTimeout(()=>{window.location.replace("index.html")},650);
+   window.setTimeout(()=>{window.location.replace(safeNext())},650);
   }else{
    if(mode==="signup")setMode("signin");
    message("Account created. Check your inbox and confirm your email, then return here to sign in.");
