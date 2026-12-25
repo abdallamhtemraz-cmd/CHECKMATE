@@ -36,3 +36,9 @@
 .motion-ready .motion-item.motion-in{opacity:1;transform:translateY(0)}
 @media(max-width:520px){.preference-dock{right:10px;bottom:10px}[dir="rtl"] .preference-dock{left:10px;right:auto}.preference-button{padding:8px 9px;font-size:9px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+.auth-mode-switch{display:block;width:100%;margin-top:13px;border:0;background:transparent;color:var(--gold);font:600 11px var(--sans);cursor:pointer;padding:8px}
+.auth-message{font-size:11px;line-height:1.6;margin:10px 0;padding:9px 11px;border-radius:5px;background:#c5a46d18;color:var(--gold2)}
+.auth-message:empty{display:none}.auth-message.is-error{background:#b84a3a18;color:#d98e80}.auth-message.is-success{background:#4b9c6b18;color:#8ec6a1}
+:root[data-theme="sunny"] .auth-mode-switch{color:#765326}
+:root[data-theme="sunny"] .auth-message{color:#765326}
