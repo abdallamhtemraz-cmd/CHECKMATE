@@ -51,3 +51,10 @@ Open `index.html` in a modern browser. The chess rules library is loaded from a 
 - Online multiplayer is not active yet.
 - Sign-up and sign-in are UI placeholders until Supabase is connected.
 - The computer opponent is a lightweight browser-based search engine, not Stockfish.
+
+## Phase 3 — Supabase account foundation
+- Added profile schema with unique usernames, default 1200 rating, public profile reads, and owner-only profile writes.
+- Added avatar storage bucket and user-folder upload policies.
+- Added sign-up / sign-in client flow and optional avatar upload.
+- Before authentication can run, configure `assets/js/supabase-config.js` with the CHECKMATE Supabase Project URL and public anon/publishable key, then run `supabase/schema.sql` in the Supabase SQL Editor.
+- Never use a service-role or secret key in browser code.
