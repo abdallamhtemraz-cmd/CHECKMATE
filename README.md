@@ -14,6 +14,9 @@ A bilingual (English / Arabic) dark-luxury chess platform.
 - Configurable clocks: Bullet, Blitz, Rapid, and Classical, with increment options.
 - Move list, undo, board flip, check/checkmate/draw handling, and timeout/resignation results.
 - Responsive board layout for desktop and mobile.
+- Three piece presentations, animated move arrivals, check highlighting, and synthesized move/capture/check sounds.
+- Global night/sunny themes with an animated wipe transition, sound toggle, and reduced-motion support.
+- Scroll reveal and micro-interaction motion across the site.
 
 ## Project structure
 ```
@@ -49,10 +52,10 @@ Open `index.html` in a modern browser. The chess rules library is loaded from a 
 
 ## Current limitations
 - Online multiplayer is not active yet.
-- Sign-up and sign-in are UI placeholders until Supabase is connected.
+- Sign-up/sign-in code and the profile schema are prepared, but authentication remains inactive until the CHECKMATE Supabase URL and public key are configured and the SQL schema is run.
 - The computer opponent is a lightweight browser-based search engine, not Stockfish.
 
-## Phase 3 — Supabase account foundation
+## Site polish and chess preferences\n- Classic, Royal glass, and Minimal letters piece styles.\n- Animated piece movement, synthesized chess sound effects, and persistent sound preference.\n- Sunny/night theme switch with a radial animated transition; preference persists between pages.\n- Scroll reveals, responsive controls, and reduced-motion accessibility.\n\n## Phase 3 — Supabase account foundation
 - Added profile schema with unique usernames, default 1200 rating, public profile reads, and owner-only profile writes.
 - Added avatar storage bucket and user-folder upload policies.
 - Added sign-up / sign-in client flow and optional avatar upload.
