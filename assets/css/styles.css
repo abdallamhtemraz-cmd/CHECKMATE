@@ -30,8 +30,9 @@
 .preference-button{display:flex;align-items:center;gap:7px;border:0;background:transparent;color:var(--text);padding:8px 11px;border-radius:999px;font:600 10px var(--sans);cursor:pointer;transition:background .2s,transform .2s}
 .preference-button:hover{background:color-mix(in srgb,var(--gold) 18%,transparent);transform:translateY(-2px)}
 .pref-icon{font-size:16px;color:var(--gold)}
-.theme-wipe{position:fixed;z-index:25;inset:0;pointer-events:none;background:var(--bg);clip-path:circle(0 at var(--wipe-x) var(--wipe-y));transition:clip-path .72s cubic-bezier(.2,.75,.15,1)}
-.theme-wipe.show{clip-path:circle(150vmax at var(--wipe-x) var(--wipe-y))}
+.preference-button .pref-icon{transition:transform .55s cubic-bezier(.2,.75,.15,1)}
+.preference-button.is-switching .pref-icon{transform:rotate(180deg) scale(1.22)}
+:root,body,.site-header,.main-nav,.mode-card,.play-option,.time-panel,.auth-card,.side-panel,.board-frame,.clock,.control-button,.preference-dock{transition:background .45s ease,color .35s ease,border-color .45s ease,box-shadow .45s ease}
 /* Progressive reveal: content stays visible even if IntersectionObserver is unavailable. */
 .motion-ready .motion-item{opacity:1;transform:none}
 .motion-ready .motion-item.motion-in{animation:section-reveal .62s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--motion-delay,0ms)}
