@@ -25,10 +25,15 @@ begin
   if char_length(requested_name) < 3 then requested_name := 'player_' || substr(new.id::text, 1, 8); end if;
   insert into public.profiles(id, username)
   values(new.id, left(requested_name, 20))
-  on conflict (id) do nothing;
+  on conflict do nothing;
+  if not found then
+    insert into public.profiles(id, username)
+    values(new.id, 'player_' || substr(new.id::text, 1, 8))
+    on conflict (id) do nothing;
+  end if;
   return new;
 end;
-$$;
+$;
 drop trigger if exists on_checkmate_auth_user_created on auth.users;
 create trigger on_checkmate_auth_user_created
 after insert on auth.users
