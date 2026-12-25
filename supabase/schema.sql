@@ -97,3 +97,15 @@ begin
   alter publication supabase_realtime add table public.online_games;
 exception when duplicate_object then null;
 end $$;
+
+
+-- Online clock persistence and random matchmaking support (safe to re-run).
+alter table public.online_games add column if not exists white_time_ms integer;
+alter table public.online_games add column if not exists black_time_ms integer;
+alter table public.online_games add column if not exists increment_seconds integer not null default 0;
+update public.online_games
+set white_time_ms = coalesce(white_time_ms, time_seconds * 1000),
+    black_time_ms = coalesce(black_time_ms, time_seconds * 1000)
+where white_time_ms is null or black_time_ms is null;
+alter table public.online_games alter column white_time_ms set default 600000;
+alter table public.online_games alter column black_time_ms set default 600000;
