@@ -54,7 +54,7 @@ async function initOnline(){
   const next=payload.new;if(!next)return;onlineRoom=next;
   if(next.pgn&&next.pgn!==game.pgn()){const replay=new Chess();if(replay.load_pgn(next.pgn)){const moves=replay.history({verbose:true});const latest=moves[moves.length-1];game=replay;history=moves;lastMove=latest?{from:latest.from,to:latest.to}:null;animateLastMove=!!latest;selected=null;legalTargets=[];sound("move");renderBoard()}}else if(next.fen&&next.fen!==game.fen()){game.load(next.fen);history=game.history({verbose:true});renderBoard()}
   onlineRoom=next;onlineClockAnchor=Date.parse(next.updated_at)||Date.now();clocks={w:Number(next.white_time_ms??next.time_seconds*1000)/1000,b:Number(next.black_time_ms??next.time_seconds*1000)/1000};
-  if(next.status==="active"){$("statusMessage").textContent=game.turn()===playerColor?t("Your turn. Make a move.","دورك. حرّك قطعة."):t("Your friend's turn.","دور صديقك.");$("opponentCaption").textContent=t("Connected live","متصل الآن")}
+  if(next.status==="active"){if(!timer)startTimer();$("statusMessage").textContent=game.turn()===playerColor?t("Your turn. Make a move.","دورك. حرّك قطعة."):t("Your friend's turn.","دور صديقك.");$("opponentCaption").textContent=t("Connected live","متصل الآن")}
   if(next.status==="finished"){if(!finished){const winner=game.in_checkmate()?(game.turn()==="w"?t("Black","الأسود"):t("White","الأبيض")):t("Match","المباراة");finish(game.in_checkmate()?t("Checkmate","كش مات"):t("Match finished","انتهت المباراة"),winner+(game.in_checkmate()?" "+t("wins.","يفوز."):""));}else{window.clearInterval(timer);renderBoard()}}
  }).subscribe();
  if(roomData.status==="active"){onlineClockAnchor=Date.parse(roomData.updated_at)||Date.now();startTimer()}else{$("liveStatus").textContent=t("WAITING","انتظار")}
