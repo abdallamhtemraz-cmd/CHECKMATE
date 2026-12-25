@@ -3,7 +3,7 @@
 const config=window.CHECKMATE_SUPABASE_CONFIG||{};
 const $=id=>document.getElementById(id);
 let client=null,mode="signup",busy=false;
-const safeNext=()=>{const value=new URLSearchParams(location.search).get("next")||"index.html";return /^(online\.html|index\.html|play\.html|leaderboard\.html)$/.test(value)||/^game\.html\\?mode=online&room=[A-HJ-NP-Z2-9]{6}&color=[wb]$/.test(value)?value:"index.html"};
+const safeNext=()=>{const value=new URLSearchParams(location.search).get("next")||"index.html";if(/^(online\.html|index\.html|play\.html|leaderboard\.html)$/.test(value))return value;try{const u=new URL(value,location.origin);if(u.origin===location.origin&&u.pathname.endsWith("/game.html")&&u.searchParams.get("mode")==="online"&&/^[A-HJ-NP-Z2-9]{6}$/.test(u.searchParams.get("room")||"")&&/^[wb]$/.test(u.searchParams.get("color")||""))return "game.html"+u.search;}catch(e){}return "index.html"};
 const callbackUrl=()=>new URL("login.html?next="+encodeURIComponent(safeNext()),window.location.href).href;
 function message(text,error=false){const el=$("authMessage");if(el){el.textContent=text;el.className="auth-message "+(error?"is-error":"is-success")}}
 function setBusy(value){busy=value;const submit=$("authSubmit");if(submit)submit.disabled=value;document.querySelectorAll("[data-oauth]").forEach(b=>b.disabled=value)}
