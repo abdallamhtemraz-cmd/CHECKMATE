@@ -61,3 +61,39 @@ with check (bucket_id='player-avatars' and (storage.foldername(name))[1]=auth.ui
 drop policy if exists "Players delete their own avatar" on storage.objects;
 create policy "Players delete their own avatar" on storage.objects for delete to authenticated
 using (bucket_id='player-avatars' and (storage.foldername(name))[1]=auth.uid()::text);
+
+
+-- Private online matches and friend invitations.
+create table if not exists public.online_games (
+  id uuid primary key default gen_random_uuid(),
+  room_code text not null unique check (room_code ~ '^[A-HJ-NP-Z2-9]{6}$'),
+  white_player uuid not null references auth.users(id) on delete cascade,
+  black_player uuid references auth.users(id) on delete set null,
+  fen text not null,
+  pgn text not null default '',
+  status text not null default 'waiting' check (status in ('waiting','active','finished','cancelled')),
+  time_seconds integer not null default 600 check (time_seconds between 60 and 7200),
+  updated_at timestamptz not null default now(),
+  created_at timestamptz not null default now()
+);
+alter table public.online_games enable row level security;
+drop policy if exists "Players can view open and joined matches" on public.online_games;
+create policy "Players can view open and joined matches" on public.online_games
+for select to authenticated
+using (status = 'waiting' or auth.uid() = white_player or auth.uid() = black_player);
+drop policy if exists "Players create their own matches" on public.online_games;
+create policy "Players create their own matches" on public.online_games
+for insert to authenticated
+with check (auth.uid() = white_player and black_player is null);
+drop policy if exists "Participants and invitees update matches" on public.online_games;
+create policy "Participants and invitees update matches" on public.online_games
+for update to authenticated
+using (auth.uid() = white_player or auth.uid() = black_player or (status = 'waiting' and black_player is null and auth.uid() <> white_player))
+with check (auth.uid() = white_player or auth.uid() = black_player);
+create index if not exists online_games_room_code_idx on public.online_games(room_code);
+create index if not exists online_games_players_idx on public.online_games(white_player, black_player);
+do $$
+begin
+  alter publication supabase_realtime add table public.online_games;
+exception when duplicate_object then null;
+end $$;
