@@ -109,3 +109,14 @@ set white_time_ms = coalesce(white_time_ms, time_seconds * 1000),
 where white_time_ms is null or black_time_ms is null;
 alter table public.online_games alter column white_time_ms set default 600000;
 alter table public.online_games alter column black_time_ms set default 600000;
+
+
+-- Store the exact reason and winner when an online match ends.
+alter table public.online_games add column if not exists result_reason text;
+alter table public.online_games add column if not exists winner_color text;
+alter table public.online_games drop constraint if exists online_games_winner_color_check;
+alter table public.online_games add constraint online_games_winner_color_check
+  check (winner_color is null or winner_color in ('w','b'));
+alter table public.online_games drop constraint if exists online_games_result_reason_check;
+alter table public.online_games add constraint online_games_result_reason_check
+  check (result_reason is null or result_reason in ('checkmate','timeout','resignation','stalemate','repetition','material','draw'));
