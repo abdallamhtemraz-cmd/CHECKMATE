@@ -1,7 +1,7 @@
 (() => {
 "use strict";
 const cfg=window.CHECKMATE_SUPABASE_CONFIG||{},$=id=>document.getElementById(id);
-let db=null,user=null,roomChannel=null;
+let db=null,user=null,roomChannel=null,randomPollTimer=null;
 const START_FEN="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
 function say(message,error=false){$("onlineMessage").textContent=message;$("onlineMessage").classList.toggle("error",error)}
 function code(){const chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";let out="";for(let i=0;i<6;i++)out+=chars[Math.floor(Math.random()*chars.length)];return out}
@@ -35,11 +35,11 @@ async function findRandom(){
   for(let attempt=0;attempt<3;attempt++){
    const {data:candidates,error}=await db.from("online_games").select("*").eq("status","waiting").is("black_player",null).neq("white_player",user.id).order("created_at",{ascending:true}).limit(5);
    if(error)throw error;
-   if(candidates&&candidates.length){for(const candidate of candidates){const {data:joined,error:joinError}=await db.from("online_games").update({black_player:user.id,status:"active",updated_at:new Date().toISOString()}).eq("id",candidate.id).is("black_player",null).eq("status","waiting").select().maybeSingle();if(joinError)throw joinError;if(joined){openMatch(joined,"b");return}}}
+   if(candidates&&candidates.length){for(const candidate of candidates){if(candidate.white_player.localeCompare(user.id)<=0)continue;const {data:joined,error:joinError}=await db.from("online_games").update({black_player:user.id,status:"active",updated_at:new Date().toISOString()}).eq("id",candidate.id).is("black_player",null).eq("status","waiting").select().maybeSingle();if(joinError)throw joinError;if(joined){if(randomPollTimer)clearInterval(randomPollTimer);openMatch(joined,"b");return}}}
   }
   let created=null;for(let i=0;i<5&&!created;i++){const {data,error}=await db.from("online_games").insert({room_code:code(),white_player:user.id,fen:START_FEN,pgn:"",status:"waiting",time_seconds:Number($("roomTime").value),white_time_ms:Number($("roomTime").value)*1000,black_time_ms:Number($("roomTime").value)*1000,increment_seconds:0}).select().single();if(!error)created=data;else if(!/duplicate|unique/i.test(error.message))throw error}
   if(!created)throw new Error("Could not enter matchmaking. Try again.");
-  $("createdCode").textContent=created.room_code;$("createdRoom").hidden=false;$("openRoom").href="game.html?mode=online&room="+encodeURIComponent(created.room_code)+"&color=w";say("You're in the queue. Keep this page open; your match will start automatically.");watchRoom(created,"w");
+  $("createdCode").textContent=created.room_code;$("createdRoom").hidden=false;$("openRoom").href="game.html?mode=online&room="+encodeURIComponent(created.room_code)+"&color=w";say("You're in the queue. Keep this page open; your match will start automatically.");watchRoom(created,"w");if(randomPollTimer)clearInterval(randomPollTimer);randomPollTimer=window.setInterval(async()=>{try{const {data:waiting,error}=await db.from("online_games").select("*").eq("status","waiting").is("black_player",null).order("created_at",{ascending:true}).limit(10);if(error)return;for(const candidate of waiting||[]){if(candidate.white_player.localeCompare(user.id)<=0)continue;const {data:joined}=await db.from("online_games").update({black_player:user.id,status:"active",updated_at:new Date().toISOString()}).eq("id",candidate.id).is("black_player",null).eq("status","waiting").select().maybeSingle();if(joined){clearInterval(randomPollTimer);openMatch(joined,"b");return}}}catch(e){}},3000);
  }catch(e){say(e.message||"Random matchmaking failed. Check the online SQL setup.",true)}finally{btn.disabled=false}
 }
 document.addEventListener("DOMContentLoaded",init);
